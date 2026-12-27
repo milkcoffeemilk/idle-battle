@@ -321,6 +321,14 @@ input[type=range]{width:100%; accent-color:var(--atk); min-height:36px}
   .unit.s-right.dead .dollbob{transform:rotate(80deg)}
   .hpbar i{transition:none}
 }
+
+/* 系統設定：shared/milk-ui.js（回大廳／全螢幕／橫式；本遊戲原本無說明／音效開關，不硬加）。
+   強制橫式（stage 旋轉 90 度，舞台有效尺寸 100dvh×100dvw）：雙欄版面、操作區不裁切。 */
+.mui-main{min-height:40px}.mui-item{min-height:36px} /* 全域 button min-height:44px 不可撐大設定鈕 */
+body.force-land .wrap{max-width:none;padding:8px 10px 20px}
+body.force-land .layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+body.force-land .field{min-height:220px;padding-top:30px}
+body.force-land .toast{max-width:min(92dvh,480px)}
 </style>
 </head>
 <body>
@@ -489,6 +497,7 @@ input[type=range]{width:100%; accent-color:var(--atk); min-height:36px}
   </div>
 </div>
 
+<script src="https://milkcoffeemilk.github.io/super-monopoly-qr/shared/milk-ui.js?v=1.1.0"></script>
 <script>
 "use strict";
 /* ============ icons (inline SVG) ============ */
@@ -1361,6 +1370,23 @@ $("btnPvp").addEventListener("click", function(){
   document.querySelector('.arena').scrollIntoView({ behavior:"smooth", block:"center" });
   startBattle("pvp", frontOrder(right));
 });
+
+/* 系統設定鈕：shared/milk-ui.js（回小遊戲大廳／全螢幕／橫式）；
+   模組載入失敗只少這顆鈕，遊戲照常不凍結。 */
+try{
+  if(window.MilkUI){
+    MilkUI.settings({
+      posKey:"idleSettingsPosV1",
+      defaultPos:{x:9999,y:10},
+      stage:true,orientation:true,fullscreen:true,
+      back:{label:"回小遊戲大廳",onClick:function(){
+        /* 大廳以 iframe 載入本頁但未帶 embedded/from 參數、也未處理
+           本遊戲的 postMessage 關閉訊息，一律導向大廳網址 */
+        location.href="https://milkcoffeemilk.github.io/super-monopoly-qr/games.html";
+      }}
+    });
+  }
+}catch(e){}
 
 /* ============ init ============ */
 drawFakeQR("0000");
